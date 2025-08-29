@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Chatbot</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .chat-container {
+        width: 380px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: fadeIn 0.8s ease;
+    }
+
+    .chat-header {
+        background: linear-gradient(135deg, #4a90e2, #0072ff);
+        color: #fff;
+        padding: 18px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .chat-body {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        max-height: 450px;
+        background: #f7f9fc;
+    }
+
+    .message {
+        margin: 10px 0;
+        padding: 12px 16px;
+        border-radius: 18px;
+        max-width: 80%;
+        font-size: 15px;
+        display: inline-block;
+        position: relative;
+        animation: slideIn 0.3s ease;
+    }
+
+    .bot-message {
+        background: #e8eaf6;
+        color: #333;
+        float: left;
+        border-bottom-left-radius: 5px;
+    }
+
+    .user-message {
+        background: #4a90e2;
+        color: #fff;
+        float: right;
+        border-bottom-right-radius: 5px;
+    }
+
+    .chat-footer {
+        display: flex;
+        padding: 12px;
+        border-top: 1px solid #ddd;
+        background: #fff;
+    }
+
+    .chat-footer input {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .chat-footer input:focus {
+        border-color: #4a90e2;
+        box-shadow: 0 0 6px rgba(74,144,226,0.3);
+    }
+
+    .chat-footer button {
+        margin-left: 10px;
+        padding: 12px 18px;
+        background: #4a90e2;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .chat-footer button:hover {
+        background: #357abd;
+        transform: scale(1.1);
+    }
+
+    /* Scrollbar đẹp hơn */
+    .chat-body::-webkit-scrollbar {
+        width: 6px;
+    }
+    .chat-body::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 3px;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.9);}
+        to {opacity: 1; transform: scale(1);}
+    }
+
+    @keyframes slideIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">💬 Modern Chatbot</div>
+    <div class="chat-body" id="chatBody">
+        <div class="message bot-message">Hello! How can I assist you today?</div>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById('userInput');
+    const chatBody = document.getElementById('chatBody');
+    const userText = input.value.trim();
+    if (userText === '') return;
+
+    // Add user message
+    const userMsg = document.createElement('div');
+    userMsg.className = 'message user-message';
+    userMsg.innerText = userText;
+    chatBody.appendChild(userMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    input.value = '';
+
+    // Simulate bot reply
+    setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'message bot-message';
+        botMsg.innerText = "You said: " + userText;
+        chatBody.appendChild(botMsg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
