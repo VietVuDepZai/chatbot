@@ -166,6 +166,14 @@ function sendMessage() {
         chatBody.scrollTop = chatBody.scrollHeight;
     }, 1000);
 }
+
+// Thêm xử lý Enter
+document.getElementById('userInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault(); // Ngăn xuống dòng
+        sendMessage();
+    }
+});
 </script>
 
 </body>
